@@ -6,7 +6,7 @@
   <meta name="od-motion-output" content="video">
   <meta name="od-motion-audio" content="required">
   <link rel="alternate" type="video/mp4" href="./{{SUITE_SLUG}}_4k.mp4">
-  <title>{{TITLE}} · 4K 科技播报</title>
+  <title>{{TITLE}} · 2K 科技播报</title>
   <script src="./assets/gsap.min.js"></script>
   <style>
     :root {
@@ -61,20 +61,20 @@
       opacity: 0; pointer-events: none; z-index: 35;
     }
 
-    /* === 1. TOP TITLE: ALL-CAPS EN + .headline-zh Chinese对照 (NO ZH as main headline) === */
+    /* === 1. TOP TITLE: ALL-CAPS EN main + .headline-zh refined title (NOT verbatim koubo) === */
     .upper-section {
       position: absolute;
       top: 220px;
       left: 64px;
       right: 64px;
-      max-height: 280px;
+      height: 260px;
       z-index: 20;
     }
     .headline {
       font-family: var(--display);
-      font-size: 84px;
+      font-size: 80px;
       font-weight: 700;
-      line-height: 0.94;
+      line-height: 0.99;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       color: #fff;
@@ -83,15 +83,15 @@
     .headline span.yellow { color: var(--hazard-yellow); }
     .headline span.cyan { color: var(--neon-cyan); }
     .headline span.danger { color: var(--alert-red); }
-    /* ZH对照 under EN headline — default */
+    /* ZH refined title under EN headline — not a koubo reprint */
     .headline-zh {
-      margin-top: 14px;
+      margin-top: 16px;
       font-family: var(--cjk);
       font-size: 44px;
-      font-weight: 500;
-      line-height: 1.2;
+      font-weight: 700;
+      line-height: 1.22;
       letter-spacing: 0.02em;
-      color: rgba(207, 216, 227, 0.92);
+      color: #d7e0e9;
     }
 
     /* === 2. CENTRAL VIEWPORT: 4 CORNER HARDWARE ACCENTS (MUST KEEP chrome unless user says drop HUD) === */
@@ -163,6 +163,28 @@
     .spec-item .val { font-family: var(--display); font-size: 50px; font-weight: 700; color: var(--paper); line-height: 1; }
     .spec-item .val.highlight { color: var(--theme-color); }
 
+    /* Independent end card (Justin 2026-11-27): full-screen beat 07, not an overlay */
+    .cta-screen { position: absolute; inset: 0; }
+    .cta-frame {
+      position: absolute; top: 56px; right: 48px; bottom: 56px; left: 48px;
+      border: 1px solid #3a5364; border-radius: 14px; background: rgba(8,14,22,.16);
+    }
+    .cta-frame .corner-bracket { width: 22px; height: 22px; }
+    .cta-center {
+      position: absolute; left: 72px; right: 72px; top: 50%;
+      transform: translateY(calc(-50% - 24px));
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .cta-rule { width: 108px; height: 2px; background: var(--theme-color); opacity: .85; margin: 36px 0 0; }
+    .cta-title { font: 700 84px/1.2 var(--cjk); color: #f4f8ff; letter-spacing: .08em; padding-left: .08em; }
+    .cta-actions { font: 400 36px/1.45 var(--cjk); color: var(--theme-color); letter-spacing: .2em; padding-left: .2em; margin-top: 32px; }
+    .cta-foot {
+      position: absolute; left: 0; right: 0; bottom: 260px;
+      font: 500 20px/1 var(--cjk); letter-spacing: .42em; padding-left: .42em;
+      color: #8fa9bc; text-align: center;
+    }
+    .cta-foot:before { content: ""; display: block; width: 48px; height: 1px; background: #3a5364; margin: 0 auto 22px; }
+
     audio { display: none; }
   </style>
 </head>
@@ -178,8 +200,8 @@
   <!-- === MANDATORY SCENE SCAFFOLD (copy ×7; outer chrome only — NO aiming reticle) ===
   <section class="scene" id="s1">
     <div class="upper-section">
-      <div class="headline">EN LINE ONE.<br><span>EN LINE TWO.</span></div>
-      <div class="headline-zh">八到十四字中文对照</div>
+      <div class="headline">EN LINE ONE<br><span>EN LINE TWO</span></div>
+      <div class="headline-zh">提炼过的中文短标题</div>
     </div>
     <div class="central-viewport">
       <div class="corner-bracket corner-tl"></div>
@@ -206,6 +228,28 @@
   === END SCAFFOLD — keep corner-bracket / viewport-header / pagecam top:46px; NEVER add hud-reticle / crosshair / focus-box / scan === -->
 
   <!-- SCENES 1 - 7 GO HERE (paste scaffold above; never invent border:none full-bleed) -->
+
+  <!-- BEAT 07 = independent full-screen follow card (hard cut, not overlaid on last demo).
+       Copy is locked. Ding #cta-sfx at the card in-point; optional short VO on this card. -->
+  <!--
+  <section class="scene" id="s7">
+    <div class="cta-screen">
+      <div class="cta-frame">
+        <div class="corner-bracket corner-tl"></div>
+        <div class="corner-bracket corner-tr"></div>
+        <div class="corner-bracket corner-bl"></div>
+        <div class="corner-bracket corner-br"></div>
+        <div class="cta-center">
+          <div class="cta-title">关注老李的AI江湖</div>
+          <div class="cta-rule"></div>
+          <div class="cta-actions">掌握最新科技资讯</div>
+        </div>
+        <div class="cta-foot">科技快播</div>
+      </div>
+    </div>
+  </section>
+  <audio id="cta-sfx" src="./assets/cta_chime.wav" data-start="{{CTA_IN}}" data-duration="0.45" data-volume="0.85"></audio>
+  -->
 
 </div>
 </body>
